@@ -1,0 +1,5 @@
+15 iunie - ora 12:00, motiv 1, solicitata, 1, 1
+16 iunie - ora 10:00, motiv 2, solicitata, 5, 3
+25 iunie - ora 12:15, motiv 3, confirmata, 3, 2
+30 iunie - ora 12:55, motiv 4, efectuata, 2, 5
+22 iunie - ora 12:45, motiv 5, anulata, 1, 4

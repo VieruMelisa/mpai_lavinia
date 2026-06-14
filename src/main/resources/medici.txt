@@ -1,0 +1,5 @@
+medic 1, specializare 1
+medic 2, specializare 2
+medic 3, specializare 3
+medic 4, specializare 4
+medic 5, specializare 5

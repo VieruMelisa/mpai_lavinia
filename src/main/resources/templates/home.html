@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Prima pagina - Lavinia Acatrinei</title>
+</head>
+<body>
+<h1>Lista Medici din fisier txt</h1>
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Nume</th>
+        <th>Specializare</th>
+    </tr>
+    <tr th:each="p : ${medici}">
+        <td th:text="${p.id}"></td>
+        <td th:text="${p.nume}"></td>
+        <td th:text="${p.specializare}"></td>
+    </tr>
+</table>
+
+<h1>Lista Pacienti din fisier txt</h1>
+<table border="1">
+    <tr>
+        <th>Id</th>
+        <th>Nume</th>
+        <th>Email</th>
+    </tr>
+    <tr th:each="p : ${pacienti}">
+        <td th:text="${p.id}"></td>
+        <td th:text="${p.nume}"></td>
+        <td th:text="${p.email}"></td>
+    </tr>
+</table>
+
+<h2>Filtreaza comenzile dupa stare</h2>
+<form method="get" action="/home">
+    <select name="stare">
+        <option value="">Toate</option>
+        <option value="SOLICITATA">SOLICITATA</option>
+        <option value="CONFIRMATA">CONFIRMATA</option>
+        <option value="EFECTUATA">EFECTUATA</option>
+        <option value="ANULATA">ANULATA</option>
+    </select>
+    <button type="submit">Filtreaza</button>
+</form>
+
+<h1>Lista Programari din fisier txt</h1>
+<table border="1">
+    <tr>
+        <th>Id</th>
+        <th>Data si ora</th>
+        <th>Motiv</th>
+        <th>Stare programare</th>
+        <th>Nume medic</th>
+        <th>Nume pacient</th>
+    </tr>
+    <tr th:each="p : ${programari}">
+        <td th:text="${p.id}"></td>
+        <td th:text="${p.dataSiOra}"></td>
+        <td th:text="${p.motiv}"></td>
+        <td th:text="${p.stareProgramare}"></td>
+        <td th:text="${p.numeMedic}"></td>
+        <td th:text="${p.numePacient}"></td>
+        <td>
+            <form th:action="@{/programari/anuleaza/{id}(id=${p.id})}" method="post">
+                <button type="submit">Anuleaza</button>
+            </form>
+        </td>
+    </tr>
+
+    <a href="/programari/nou">Programare noua</a>
+</table>
+</body>
+</html>
